@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pac-Mac Burger Builder</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2b2b2b url('https://i.ibb.co/7t9s9Nh/chalkboard-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    .game-container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .step {
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .option {
+      background: #444;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .option:hover {
+      background: #666;
+    }
+    .selected {
+      border: 2px solid #ffd700;
+      background: #333;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    .next { background: #28a745; color: #fff; }
+    .back { background: #dc3545; color: #fff; }
+    .finish { background: #007bff; color: #fff; }
+    .summary {
+      margin-top: 20px;
+      font-size: 1.2em;
+      line-height: 1.5em;
+    }
+    .thankyou {
+      display: none;
+    }
+    .thankyou img {
+      width: 150px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍔 Pac-Mac Burger Builder</h1>
+  <div class="game-container">
+    <!-- Step 1: Bread -->
+    <div class="step active" id="step1">
+      <h2>Step 1: Bread</h2>
+      <p>Bread is fixed and ready!</p>
+      <div class="buttons">
+        <button class="next" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Veggies -->
+    <div class="step" id="step2">
+      <h2>Step 2: Choose Your Veggies</h2>
+      <div class="options" id="veggies">
+        <div class="option" onclick="toggleSelection(this, 'veggies')">Lettuce</div>
+        <div class="option" onclick="toggleSelection(this, 'veggies')">Tomato</div>
+        <div class="option" onclick="toggleSelection(this, 'veggies')">Pickles</div>
+      </div>
+      <div class="buttons">
+        <button class="back" onclick="prevStep()">Back</button>
+        <button class="next" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 3: Protein -->
+    <div class="step" id="step3">
+      <h2>Step 3: Choose Your Protein</h2>
+      <div class="options" id="protein">
+        <div class="option" onclick="selectOne(this, 'protein')">Spicy Crispy Chicken</div>
+        <div class="option" onclick="selectOne(this, 'protein')">Beef Burger</div>
+        <div class="option" onclick="selectOne(this, 'protein')">Crispy Chicken (non-spicy)</div>
+        <div class="option" onclick="selectOne(this, 'protein')">Grilled Chicken</div>
+      </div>
+      <div class="buttons">
+        <button class="back" onclick="prevStep()">Back</button>
+        <button class="next" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Toppings -->
+    <div class="step" id="step4">
+      <h2>Step 4: Choose Your Toppings</h2>
+      <div class="options" id="toppings">
+        <div class="option" onclick="toggleSelection(this, 'toppings')">American Cheese</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Crispy Onion</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Caramelized Onion</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Fried Mozzarella Sticks</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Mushroom</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Beef Bacon</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Grilled Onion</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Smoked Turkey</div>
+        <div class="option" onclick="toggleSelection(this, 'toppings')">Smoked Beef</div>
+      </div>
+      <div class="buttons">
+        <button class="back" onclick="prevStep()">Back</button>
+        <button class="next" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Jalapeño -->
+    <div class="step" id="step5">
+      <h2>Step 5: Jalapeño?</h2>
+      <div class="options" id="jalapeno">
+        <div class="option" onclick="selectOne(this, 'jalapeno')">Yes</div>
+        <div class="option" onclick="selectOne(this, 'jalapeno')">No</div>
+      </div>
+      <div class="buttons">
+        <button class="back" onclick="prevStep()">Back</button>
+        <button class="next" onclick="nextStep()">Next</button>
+      </div>
+    </div>
+
+    <!-- Step 6: Sauces -->
+    <div class="step" id="step6">
+      <h2>Step 6: Choose Your Sauces</h2>
+      <div class="options" id="sauces">
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Cheddar (Mild)</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Cheddar (Spicy)</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Boston Sauce</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Hot Sauce</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Demi-Glace</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Ranch</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Buffalo</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Sweet Chili</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Honey Mustard</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">BBQ</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Hickory BBQ</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Texas Sauce</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Thousand Island</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Ketchup</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Mayo</div>
+        <div class="option" onclick="toggleSelection(this, 'sauces')">Mustard</div>
+      </div>
+      <div class="buttons">
+        <button class="back" onclick="prevStep()">Back</button>
+        <button class="finish" onclick="finishBurger()">Top Bun 🍔</button>
+      </div>
+    </div>
+
+    <!-- Final Thank You -->
+    <div class="thankyou" id="thankyou">
+      <h2>🎉 Your Burger is Ready!</h2>
+      <img src="YOUR-PACMAN-IMAGE.png" alt="Pac-Man">
+      <p>Thank you for choosing Pac-Mac</p>
+      <div class="buttons">
+        <button class="back" onclick="makeAnother()">Make Another Sandwich</button>
+        <button class="next" onclick="sendWhatsApp()">Send Order via WhatsApp</button>
+      </div>
+      <div class="summary" id="summary"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    let selections = {
+      bread: "Bread",
+      veggies: [],
+      protein: "",
+      toppings: [],
+      jalapeno: "",
+      sauces: []
+    };
+
+    function showStep(step) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      const stepDiv = document.getElementById(`step${step}`);
+      if(stepDiv) stepDiv.classList.add('active');
+    }
+
+    function nextStep() {
+      currentStep++;
+      showStep(currentStep);
+    }
+
+    function prevStep() {
+      currentStep--;
+      showStep(currentStep);
+    }
+
+    function toggleSelection(el, category) {
+      el.classList.toggle('selected');
+      const value = el.innerText;
+      if(selections[category].includes(value)) {
+        selections[category] = selections[category].filter(v => v !== value);
+      } else {
+        selections[category].push(value);
+      }
+    }
+
+    function selectOne(el, category) {
+      document.querySelectorAll(`#${category} .option`).forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      selections[category] = el.innerText;
+    }
+
+    function finishBurger() {
+      document.querySelector('.game-container').querySelectorAll('.step').forEach(s => s.style.display = 'none');
+      document.getElementById('thankyou fo choosing Pac-Mac').style.display = 'block';
+      let summaryText = `
+        <strong>Your Order:</strong><br>
+        Bread<br>
+        Veggies: ${selections.veggies.join(', ') || 'None'}<br>
+        Protein: ${selections.protein || 'None'}<br>
+        Toppings: ${selections.toppings.join(', ') || 'None'}<br>
+        Jalapeño: ${selections.jalapeno || 'No'}<br>
+        Sauces: ${selections.sauces.join(', ') || 'None'}
+      `;
+      document.getElementById('summary').innerHTML = summaryText;
+    }
+
+    function sendWhatsApp() {
+      const orderText = `
+        New Burger Order:
+        Bread
+        Veggies: ${selections.veggies.join(', ') || 'None'}
+        Protein: ${selections.protein || 'None'}
+        Toppings: ${selections.toppings.join(', ') || 'None'}
+        Jalapeño: ${selections.jalapeno || 'No'}
+        Sauces: ${selections.sauces.join(', ') || 'None'}
+      `;
+      const url = `https://wa.me/201005378638?text=${encodeURIComponent(orderText)}`;
+      window.open(url, "_blank");
+    }
+
+    function makeAnother() {
+      selections = { bread: "Bread", veggies: [], protein: "", toppings: [], jalapeno: "", sauces: [] };
+      currentStep = 1;
+      document.getElementById('thankyou for choosing Pac-Mac).style.display = 'none';
+      showStep(currentStep);
+    }
+
+    // Start
+    showStep(currentStep);
+  </script>
+</body>
+</html>
